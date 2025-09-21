@@ -1,0 +1,82 @@
+==================
+Variable declaration
+==================
+
+var x = 10;
+var 1 y = func();
+
+---
+
+(source_file
+  (variable_declaration
+    name: (identifier)
+    value: (number))
+  (variable_declaration
+    shape: (number)
+    name: (identifier)
+    value: (function_call
+      function: (identifier))))
+
+==================
+Memory operations
+==================
+
+st addr, value;
+!stw addr, value;
+!ldw result, addr;
+
+---
+
+(source_file
+  (memory_store
+    address: (identifier)
+    value: (identifier))
+  (shared_memory_store
+    address: (identifier)
+    value: (identifier))
+  (shared_memory_load
+    target: (identifier)
+    address: (identifier)))
+
+==================
+Control flow
+==================
+
+if x > 0 {
+    y = 1;
+} else {
+    y = 0;
+}
+
+while i < 10 {
+    i = i + 1;
+};
+
+---
+
+(source_file
+  (if_statement
+    condition: (binary_expression
+      left: (identifier)
+      operator: ">"
+      right: (number))
+    then_branch: (block
+      (assignment
+        target: (identifier)
+        value: (number)))
+    else_branch: (block
+      (assignment
+        target: (identifier)
+        value: (number))))
+  (while_statement
+    condition: (binary_expression
+      left: (identifier)
+      operator: "<"
+      right: (number))
+    body: (block
+      (assignment
+        target: (identifier)
+        value: (binary_expression
+          left: (identifier)
+          operator: "+"
+          right: (number))))))

@@ -1,0 +1,63 @@
+==================
+Simple function
+==================
+
+fun add(1 a, 1 b) {
+    return a + b;
+}
+
+---
+
+(source_file
+  (function_declaration
+    name: (identifier)
+    parameters: (parameter_list
+      (parameter shape: (number) name: (identifier))
+      (parameter shape: (number) name: (identifier)))
+    body: (block
+      (return_statement
+        value: (binary_expression
+          left: (identifier)
+          operator: "+"
+          right: (identifier))))))
+
+==================
+Export function
+==================
+
+export fun main(1 argc) {
+    return 0;
+}
+
+---
+
+(source_file
+  (function_declaration
+    name: (identifier)
+    parameters: (parameter_list
+      (parameter shape: (number) name: (identifier)))
+    body: (block
+      (return_statement value: (number)))))
+
+==================
+Function with struct parameter
+==================
+
+fun process({1,2} data) {
+    return data.0;
+}
+
+---
+
+(source_file
+  (function_declaration
+    name: (identifier)
+    parameters: (parameter_list
+      (parameter
+        shape: (struct_shape (number) (number))
+        name: (identifier)))
+    body: (block
+      (return_statement
+        value: (struct_field_access
+          struct: (identifier)
+          index: (number))))))
