@@ -102,7 +102,7 @@ module.exports = grammar({
       optional(field('message', $.preproc_arg))
     ),
 
-    preproc_arg: $ => token(prec(-1, /[^\r\n]+/)),
+    preproc_arg: $ => /[^\r\n/]+(\/[^\/\r\n][^\r\n/]*)*/,
 
     // Function declaration
     function_declaration: $ => seq(

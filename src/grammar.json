@@ -375,15 +375,8 @@
       ]
     },
     "preproc_arg": {
-      "type": "TOKEN",
-      "content": {
-        "type": "PREC",
-        "value": -1,
-        "content": {
-          "type": "PATTERN",
-          "value": "[^\\r\\n]+"
-        }
-      }
+      "type": "PATTERN",
+      "value": "[^\\r\\n/]+(\\/[^\\/\\r\\n][^\\r\\n/]*)*"
     },
     "function_declaration": {
       "type": "SEQ",
